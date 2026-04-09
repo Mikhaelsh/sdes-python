@@ -1,0 +1,39 @@
+# Request — Requirement Checklist
+
+## Functional Requirements
+
+- [x] Encrypt an 8-bit plaintext block using a 10-bit key
+- [x] Decrypt an 8-bit ciphertext block using a 10-bit key
+- [x] Key schedule: P10, left-shift (1,2), P8 -> K1 and K2
+- [x] Initial permutation (IP) and inverse (IP^-1)
+- [x] Expansion permutation (EP) inside the F-function
+- [x] S-box lookups: S0 and S1 with correct row/col indexing
+- [x] P4 permutation applied after S-box concatenation
+- [x] Switch map Theta (swaps left and right 4-bit halves)
+- [x] Two Feistel rounds with correct key ordering
+- [x] All additions are modulo 2 (XOR) as required by the paper
+- [x] All bit positions are 0-indexed per the paper
+
+## Interface Requirements
+
+- [x] Interactive terminal menu (options 1-6, 0 to exit)
+- [x] Non-interactive CLI mode (--encrypt, --decrypt, --test flags)
+- [x] Input validation: binary string check, length check
+- [x] Verbose mode: prints each intermediate step
+- [x] Midway check visible in verbose decrypt and verification test
+
+## Verification
+
+- [x] Official test vector passes:
+  - Key: 0111111101, Ciphertext: 10100010
+  - Midway after Theta: 00010011  PASS
+  - Final plaintext:    11101010  PASS
+
+## Submission Checklist
+
+- [x] No hardcoded absolute paths
+- [x] No compiled executables or IDE folders
+- [x] No external library dependencies
+- [x] Standardized source file header in all .py files
+- [x] README documents environment and run instructions
+- [x] All imports refer to files present in src/ or standard library
